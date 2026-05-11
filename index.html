@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franza Leenin S. – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+:root{
+  --red:#d41c1c;
+  --dark:#111;
+  --card:#222;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:linear-gradient(-45deg,#000,#1a0000,#000,#330000);
+  background-size:400% 400%;
+  animation:gradientMove 10s ease infinite;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{background:#222;padding:10px 20px;border-radius:20px;font-weight:600;}
+
+.menu{display:flex;gap:40px;background:#222;padding:12px 30px;border-radius:30px;}
+.menu a{color:#fff;text-decoration:none;transition:.3s;font-size:15px;}
+.menu a:hover,.menu a.active{color:var(--red);}
+
+
+section{min-height:100vh;padding-top:80px;}
+
+
+#home .container{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:calc(100vh - 80px);padding:0 80px;
+}
+
+.left{max-width:600px;}
+.left h1{margin:10px 0;font-size:2.4rem;}
+.red{color:var(--red);}
+.typing{font-size:22px;margin:10px 0;min-height:32px;}
+.desc{margin:20px 0;color:#ccc;line-height:1.7;}
+
+.contact-info{margin:25px 0;padding-left:10px;border-left:3px solid #444;}
+.contact-item{display:flex;align-items:center;gap:15px;margin:15px 0;color:#ccc;font-size:15px;transition:.3s;}
+.contact-item img{width:28px;height:28px;object-fit:contain;background:#d8d2d2;padding:5px;border-radius:50%;transition:.3s;}
+.contact-item:hover{transform:translateX(5px);color:#fff;}
+.contact-item:hover img{background:var(--red);transform:scale(1.1);}
+.contact-item a{color:#ccc;text-decoration:none;transition:.3s;}
+.contact-item a:hover{color:#fff;}
+
+.contact-info + p{margin-top:15px;color:#aaa;font-size:14px;}
+
+.btn{
+  display:inline-block;margin-top:20px;padding:12px 28px;
+  background:#222;border-radius:30px;cursor:pointer;transition:.3s;
+  font-size:14px;border:none;color:#fff;
+}
+.btn:hover{background:var(--red);transform:scale(1.05);}
+
+.right{position:relative;}
+.profile{width:300px;border-radius:50%;animation:float 4s ease-in-out infinite;position:relative;z-index:2;}
+.red-shape{position:absolute;width:350px;height:200px;background:rgb(177,9,9);bottom:-40px;left:-20px;border-radius:50%;filter:blur(30px);z-index:1;}
+
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+
+#about{padding-top:100px;}
+.section-header{text-align:center;margin:20px 0 10px;}
+.section-header h1{font-size:32px;}
+.section-header p{color:#ccc;max-width:650px;margin:10px auto;line-height:1.7;}
+
+.timeline{position:relative;width:90%;margin:60px auto 80px;}
+.timeline::before{content:'';position:absolute;left:50%;width:5px;height:100%;background:var(--red);transform:translateX(-50%);}
+
+.row{display:flex;justify-content:space-between;margin:80px 0;position:relative;}
+.center-dot{position:absolute;left:50%;top:50%;width:20px;height:20px;background:var(--red);border-radius:50%;transform:translate(-50%,-50%);}
+.line{position:absolute;top:50%;width:120px;height:3px;background:var(--red);}
+.left-line{right:50%;}
+.right-line{left:50%;}
+
+.card{
+  width:35%;background:#222;padding:25px;border-radius:15px;
+  border:2px solid var(--red);text-align:center;position:relative;
+  animation:floatCard 4s ease-in-out infinite;transition:.3s;
+}
+.card:hover{transform:scale(1.05) !important;box-shadow:0 0 20px var(--red);}
+.card .icon{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:#000;border:2px solid var(--red);border-radius:50%;padding:8px;font-size:18px;}
+.card h3{margin-top:10px;font-size:16px;}
+.card p{font-size:13px;color:#ccc;margin-top:4px;}
+
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+.hidden{opacity:0;transform:translateY(50px);transition:1s;}
+.show{opacity:1;transform:translateY(0);}
+
+
+#skills{padding-top:100px;}
+.title-box{text-align:center;margin:20px 0;}
+.title-box span{border:2px solid var(--red);padding:6px 18px;border-radius:8px;font-size:14px;}
+
+.skills-card{
+  width:85%;margin:20px auto 60px;padding:30px;background:#222;
+  border-radius:20px;border:4px solid var(--red);box-shadow:0 0 25px rgba(255,0,0,.35);
+}
+
+.skill{display:flex;align-items:center;margin:25px 0;gap:20px;}
+.skill img{width:45px;height:45px;object-fit:contain;}
+.skill span{width:120px;font-size:15px;}
+
+.bar{flex:1;height:20px;background:#000;border-radius:20px;overflow:hidden;}
+.progress{
+  height:100%;width:0;background:#3f7ae0;border-radius:20px;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:10px;
+  transition:2s ease;
+}
+.percent{font-size:13px;color:#fff;}
+
+
+#contact{padding-top:100px;}
+.contact-container{display:flex;justify-content:space-between;align-items:center;padding:40px 50px 80px;}
+
+.contact-left{position:relative;}
+.contact-profile{width:300px;border-radius:50%;animation:float 4s ease-in-out infinite;position:relative;z-index:2;}
+.red-bg{position:absolute;bottom:-30px;left:0;width:320px;height:120px;background:var(--red);border-radius:50%;filter:blur(20px);}
+
+.contact-right{width:50%;}
+.form-title{text-align:center;margin-bottom:20px;}
+.form-title h2{text-transform:lowercase;font-size:24px;}
+.form-title p{font-size:12px;color:#ccc;}
+
+.input{
+  width:100%;padding:15px;margin:12px 0;
+  border:none;border-radius:15px;background:#333;
+  color:#fff;font-family:'Poppins',sans-serif;font-size:14px;outline:none;
+  transition:.3s;
+}
+.input:focus{background:#3a3a3a;box-shadow:0 0 0 2px var(--red);}
+textarea.input{height:120px;resize:none;}
+
+.submit-btn{
+  display:block;margin:20px auto;padding:12px 30px;
+  background:#ebe5e5;border-radius:10px;border:2px solid var(--red);
+  cursor:pointer;transition:.3s;font-family:'Poppins',sans-serif;font-size:14px;
+}
+.submit-btn:hover{background:#393737;color:#fff;}
+
+.social{text-align:center;margin-top:20px;}
+.social p{font-size:13px;color:#ccc;margin-bottom:12px;}
+.icons{display:flex;justify-content:center;gap:20px;}
+.icons img{width:40px;background:#f4ecec;padding:5px;border-radius:50%;cursor:pointer;transition:.3s;}
+.icons img:hover{transform:scale(1.2);}
+
+@media(max-width:900px){
+  #home .container{flex-direction:column;padding:40px 30px;text-align:center;gap:40px;}
+  .right{display:none;}
+  .contact-container{flex-direction:column;padding:30px;}
+  .contact-left{display:none;}
+  .contact-right{width:100%;}
+  .row{flex-direction:column;align-items:center;}
+  .card{width:85%;margin:30px 0;}
+  .line{display:none;}
+  nav{padding:15px 20px;}
+  .menu{gap:20px;padding:10px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+
+<nav>
+  <div class="logo">Franza Leenin S.</div>
+  <div class="menu">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<section id="home">
+  <div class="container">
+    <div class="left">
+      <h2>Hi!</h2>
+      <h1>I'm <span class="red">LEENIN FRANZA</span></h1>
+      <div class="typing" id="typing"></div>
+      <p class="desc">"I'm motivated by a profound passion for technology and a strong willingness to learn."</p>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <img src="location.png" alt="location">
+          <span>Igpit, Opol, Misamis Oriental</span>
+        </div>
+        <div class="contact-item">
+          <img src="contact.jpg" alt="phone">
+          <span>(+63) 9535174677</span>
+        </div>
+        <div class="contact-item">
+          <img src="gmail.png" alt="email">
+          <a href="mailto:nononfranza@gmail.com">nononfranza@gmail.com</a>
+        </div>
+      </div>
+
+      <p>I created this web portfolio using HTML, CSS & JavaScript.</p>
+      <div class="btn">Download Resume</div>
+    </div>
+
+    <div class="right">
+      <div class="red-shape"></div>
+      <img src="Nonon franza pics.jpg" class="profile" alt="Profile">
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="section-header">
+    <h1>Educational Background</h1>
+    <p>My educational background reflects my unwavering commitment to lifelong learning and personal development in order to achieve in my chosen field.</p>
+  </div>
+
+  <div class="timeline">
+    
+    <div class="row hidden">
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>University of Opol Misamis Oriental</h3>
+        <p>Bachelor of Science in Information Technology</p>
+        <p>S.Y. 2018–2023</p>
+        <p>Opol St. Misamis Oriental</p>
+      </div>
+      <div class="center-dot"></div>
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>University of Opol Misamis Oriental</h3>
+        <p>Senior High School</p>
+        <p>S.Y. 2016–2018</p>
+        <p>Opol St. Misamis Oriental</p>
+      </div>
+      <div class="line left-line"></div>
+      <div class="line right-line"></div>
+    </div>
+
+    
+    <div class="row hidden">
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Atty. Orlando S. Rimondo NHS</h3>
+        <p>Junior High School</p>
+        <p>S.Y. 2012–2015</p>
+        <p>Bulua, Cagayan De Oro City</p>
+      </div>
+      <div class="center-dot"></div>
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Igpit Elementary School</h3>
+        <p>Elementary</p>
+        <p>S.Y. 2008–2012</p>
+        <p>Opol St. Misamis Oriental</p>
+      </div>
+      <div class="line left-line"></div>
+      <div class="line right-line"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills">
+  <div class="section-header">
+    <h2>My Skills</h2>
+    <p>I'm a recent graduate and aspiring web developer with a strong desire to broaden my technological knowledge and a keen interest in crafting visually appealing designs and seamless website functionality.</p>
+  </div>
+
+  <div class="title-box"><span>Programming / Library Skills</span></div>
+
+  <div class="skills-card">
+    <div class="skill">
+      <img src="react.png" alt="ReactJS">
+      <span>ReactJS</span>
+      <div class="bar"><div class="progress" data-width="43%"><span class="percent">43%</span></div></div>
+    </div>
+    <div class="skill">
+      <img src="html5.png" alt="HTML5">
+      <span>HTML5</span>
+      <div class="bar"><div class="progress" data-width="88%"><span class="percent">88%</span></div></div>
+    </div>
+    <div class="skill">
+      <img src="css3.png" alt="CSS3">
+      <span>CSS3</span>
+      <div class="bar"><div class="progress" data-width="62%"><span class="percent">62%</span></div></div>
+    </div>
+    <div class="skill">
+      <img src="javascript.png" alt="JavaScript">
+      <span>Javascript</span>
+      <div class="bar"><div class="progress" data-width="32%"><span class="percent">32%</span></div></div>
+    </div>
+    <div class="skill">
+      <img src="javapics.png" alt="Java">
+      <span>Java</span>
+      <div class="bar"><div class="progress" data-width="28%"><span class="percent">28%</span></div></div>
+    </div>
+    <div class="skill">
+      <img src="mysql.png" alt="MySQL">
+      <span>MySQL</span>
+      <div class="bar"><div class="progress" data-width="22%"><span class="percent">22%</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="contact-container">
+    <div class="contact-left">
+      <div class="red-bg"></div>
+      <img src="Nonon franza pics.jpg" class="contact-profile" alt="Profile">
+    </div>
+
+    <div class="contact-right">
+      <div class="form-title">
+        <h2>contact me</h2>
+        <p>Please fill out below to initiate discussing potential job opportunities</p>
+      </div>
+
+      <input type="text" class="input" placeholder="Your name:">
+      <input type="email" class="input" placeholder="Your email:">
+      <textarea class="input" placeholder="Your Message:"></textarea>
+      <button class="submit-btn" onclick="submitForm()">Submit</button>
+
+      <div class="social">
+        <p>Or message me through social media accounts</p>
+        <div class="icons">
+          <img src="In.webp"       onclick="openLink('https://www.linkedin.com/')" alt="LinkedIn">
+          <img src="facebook.png"  onclick="openLink('https://facebook.com/Nononthevlogger')" alt="Facebook">
+          <img src="instagram.png" onclick="openLink('https://www.instagram.com/its_me_nononnn')" alt="Instagram">
+          <img src="tiktok.avif"   onclick="openLink('https://www.tiktok.com/@nonon.franza?is_from_webapp=1&sender_device=pc')" alt="TikTok">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+const texts = ["A Web Developer", "A Graphic Designer"];
+let i = 0, j = 0, isDeleting = false;
+
+function type(){
+  const current = texts[i];
+  document.getElementById("typing").textContent = current.substring(0, j);
+
+  if(!isDeleting){ j++; } else { j--; }
+
+  if(j === current.length + 1){ isDeleting = true; setTimeout(type, 1000); return; }
+  if(j === 0){ isDeleting = false; i = (i+1) % texts.length; }
+
+  setTimeout(type, isDeleting ? 50 : 100);
+}
+type();
+
+const skillObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      document.querySelectorAll('.progress').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+      skillObserver.disconnect();
+    }
+  });
+});
+const skillsSection = document.getElementById('skills');
+if(skillsSection) skillObserver.observe(skillsSection);
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('show');
+  });
+});
+document.querySelectorAll('.hidden').forEach(el => revealObserver.observe(el));
+
+
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.menu a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if(window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if(link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+
+function openLink(url){ window.open(url, "_blank"); }
+
+function submitForm(){
+  alert("Message sent! I'll get back to you soon. 😊");
+}
+</script>
+
+</body>
+</html>
